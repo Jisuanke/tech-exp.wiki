@@ -1,0 +1,107 @@
+.. _Vagrant: https://www.vagrantup.com/
+.. _VirtualBox: https://www.virtualbox.org/wiki/Downloads
+.. __: http://download.virtualbox.org/virtualbox/4.3.20/Oracle_VM_VirtualBox_Extension_Pack-4.3.20-96996.vbox-extpack
+
+0. 什么是 Vagrant
+==================
+
+Vagrant_ 是一个虚拟机管理工具，通过它我们能轻松的搭建不同的开发环境，并且让其过程充分的自动化。
+
+1. 安装 Vagrant
+================
+
+首先需要安装 VirtualBox_ 和 `VirtualBox Extension Pack`__，然后去 `这里 <http://www.vagrantup.com/downloads>`_ 下载 Vagrant。
+
+2. 配置开发环境
+=========================
+
+2.0 导入项目环境box的镜像
+--------------------------
+下载项目的box后导入 Vagrant。
+
+``vagrant box add 虚拟机名 /path/to/***.box``
+
+如果下载比较慢，可以互相拷贝。
+
+2.1 设置 hosts
+--------------------
+
+我们将修改host方便真机访问虚拟机（guest），虚拟机IP配置在 Vagrantfile 里面。
+
+``IP地址  访问域名``
+
+把上面的内容添加到宿主机（host）的 hosts 文件（一般Unix内核在/etc/hosts，Windows在system32下面一个什么地方），这样就可以从宿主机的浏览器访问开发环境的testalent了。
+
+``sudo vim /etc/hosts`` 添加上述一行host记录
+
+2.2 启动虚拟机
+----------------
+（先得 ``git clone 项目git`` 然后就会有下面说的目录了）
+cd 到 clone 下来的项目目录下，执行下面的命令
+
+``vagrant up``
+
+第一次的时候会比较慢（主要是 ``composer install`` 慢），请耐心等待，以后就很快了。
+
+更新虚拟机 provision
+------------------------
+
+当涉及到 vagrant 的更新（Vagrantfile），或者更新了 composer.json，需要重新 provision 虚拟机。
+此时执行下面的命令：
+
+.. code-block:: shell
+
+    vagrant provision
+
+migrate db
+----------------
+
+我们将使用migration对数据表的版本进行管理。
+
+如果从来没有导入过我们的数据库，可以通过如下方法进行表导入：
+```
+vagrant ssh
+cd path/to/laravel
+php artisan migrate
+y
+```
+
+如果之前已经导入过，可以通过如下方法进行更新：
+
+```
+vagrant ssh
+cd path/to/laravel
+php artisan migrate:refresh
+y
+```
+
+更多可以参考：http://www.laravel.com/docs/4.2/migrations/
+
+3. Vagrant 基本操作
+===================
+
+:vagrant up: 启动并 provision 虚拟机
+:vagrant status: 查看虚拟机状态
+:vagrant halt: 关闭虚拟机（平时不用的时候，还是建议关掉，不然站机子的内存和CPU哦）
+:vagrant provision: provision 虚拟机
+:vagrant reload: 重启虚拟机并加载新的配置文件
+:vagrant resume: 唤醒虚拟机
+:vagrant suspend: 挂起虚拟机
+:vagrant ssh: ssh 到虚拟机
+
+
+常见问题
+=======
+
+#. 如何检查共享目录是否挂载
+
+   ``ssh -c 'ls /vagrant'`` 看看文件（夹）是否存在
+
+
+#. 共享目录没有挂载时该怎么办
+
+   ``vagrant reload; vagrant provision``
+
+#. 如何产看 ``vagrant provsion`` 进程
+
+   ``vagrant ssh -c 'watch -n1 -- ps -u vagrant wuxf'``
