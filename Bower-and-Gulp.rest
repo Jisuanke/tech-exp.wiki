@@ -1,3 +1,45 @@
+Bower & Gulp
+=============
+
+.. _Bower: http://bower.io/
+.. _Gulp: http://gulpjs.com/
+
+Bower
+------
+
+Bower_ 是一个前端的包管理工具。我们可以通过其来管理 Javascript 和 CSS 库及依赖，
+不用去手动下载、加入 Git、修改代码然后上线了。
+
+安装 Bower
+~~~~~~~~~~~~
+
+Bower 是基于 Node.js 的，需要提前安装 Node.js：
+
+.. code-block:: bash
+
+    brew install node
+
+然后安装 Bower：
+
+.. code-block:: bash
+
+    npm install -g bower 
+
+使用 Bower
+~~~~~~~~~~~
+
+配置文件为 ``.bowerrc``，相关说明见 http://bower.io/docs/config/
+
+安装的 Bower 包纪录在 ``bower.json``，如果要添加 jQuery，则执行下面的命令：
+
+.. code-block:: bash
+
+    bower install --save
+
+``--save`` 选项表示在安装 jQuery 的同时，把该依赖写入到 ``bower.json``。
+
+默认的安装目录为 ``bower_components/``，这里我们使用默认的安装目录。
+
 Gulp
 -----
 
