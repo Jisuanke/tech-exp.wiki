@@ -1,0 +1,27 @@
+Gulp
+-----
+
+Gulp 是一个自动化构建工具，类似于 Makefile、Rake。我们可以通过其来调用 Bower
+下载依赖的库、编译 Coffee 文件、合并和复制 assets。
+
+安装 Gulp
+~~~~~~~~~~~
+
+Gulp 也是基于 Node.js 的，需要提前安装 Node.js，再安装 gulp：
+
+.. code-block:: bash
+
+    npm install -g gulp
+
+使用 Gulp
+~~~~~~~~~~
+
+使用非常简单，在项目目录下敲 ``gulp`` 即可，这时 gulp 会下载我们需要的库，
+并且把 js、css 文件拷贝到对应的 ``resource/js/``、``resource/css/`` 目录下。
+在 ``resource/js/`` 目录下的 ``.coffee`` 也会编译为 ``.js`` 文件，
+并放到和源文件一样的目录下。另外，所有的 ``.coffee``、``.css``、``.js``
+文件都会自动生成 minified 版本， 例如：
+
+- ``jquery.js``   -> ``jquery.js`` ``jquery.min.js``
+- ``jquery.css``  -> ``jquery.css`` ``jquery.min.css``
+- ``home.coffee`` -> ``home.js`` ``home.min.js``
