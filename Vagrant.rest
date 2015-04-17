@@ -53,30 +53,6 @@ cd 到 clone 下来的项目目录下，执行下面的命令
 
     vagrant provision
 
-migrate db
-----------------
-
-我们将使用migration对数据表的版本进行管理。
-
-如果从来没有导入过我们的数据库，可以通过如下方法进行表导入：
-```
-vagrant ssh
-cd path/to/laravel
-php artisan migrate
-y
-```
-
-如果之前已经导入过，可以通过如下方法进行更新：
-
-```
-vagrant ssh
-cd path/to/laravel
-php artisan migrate:refresh
-y
-```
-
-更多可以参考：http://www.laravel.com/docs/4.2/migrations/
-
 3. Vagrant 基本操作
 ===================
 
