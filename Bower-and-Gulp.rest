@@ -30,7 +30,7 @@ Bower 是基于 Node.js 的，需要提前安装 Node.js：
 
 配置文件为 ``.bowerrc``，相关说明见 http://bower.io/docs/config/
 
-安装的 Bower 包纪录在 ``bower.json``，如果要添加 jQuery，则执行下面的命令：
+安装的 Bower 包记录在 ``bower.json``，如果要添加 jQuery，则执行下面的命令：
 
 .. code-block:: bash
 
