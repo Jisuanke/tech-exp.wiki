@@ -34,7 +34,7 @@ Bower 是基于 Node.js 的，需要提前安装 Node.js：
 
 .. code-block:: bash
 
-    bower install --save
+    bower install jquery --save
 
 ``--save`` 选项表示在安装 jQuery 的同时，把该依赖写入到 ``bower.json``。
 
