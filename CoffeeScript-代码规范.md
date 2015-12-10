@@ -169,13 +169,6 @@ foo = (arg1, arg2)-> # bad
     some_func()
     ```
 
-4. 函数后紧跟 `is/isnt`, `and/or` 时
-
-    ```coffee
-    if some_func(variable) is some_thing
-        do_something()
-    ```
-
 当函数链式调用，却在一行放不下时，则把每个函数调用都另起一行，且都缩进一级：
 ```coffee
 [1..3]
