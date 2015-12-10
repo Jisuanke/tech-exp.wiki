@@ -146,10 +146,26 @@ foo = (arg1, arg2) -> # good
 foo = (arg1, arg2)-> # bad
 ```
 
-无参数函数不要用圆括号：
+除非以下情况，函数调用时不应使用圆括号：
+1. $ 选择器
 ```coffee
-bar = -> # good
-bar = () -> # bad
+# 以下方法均可
+$('#some-id')
+$ '#some-id'
+```
+2. 链式调用位于中间的函数
+```coffee
+$('#some-id').css('height', 100).prop 'some-prop' # good
+$('#some-id').css('height', 100).prop('some-prop') # bad
+```
+3. 无参数的函数
+```coffee
+some_func()
+```
+4. 函数后紧跟 `is/isnt`, `and/or` 时
+```coffee
+if some_func(variable) is some_thing
+    do_something()
 ```
 
 当函数链式调用，却在一行放不下时，则把每个函数调用都另起一行，且都缩进一级：
