@@ -96,8 +96,8 @@ git commit message
 - 书写有意义的 commit message。保持在50个字符内，末尾跟上相关的 issue id，如 #42。
 - 如果一行写不下，那么在第一行简单的介绍，然后空一行详细的描述。
 
-  下面是一个例子（来自 http://git-scm.com/book/ch5-2.html）：
-
+下面是一个例子（来自 http://git-scm.com/book/ch5-2.html）：
+```
     Short (50 chars or less) summary of changes
     
     More detailed explanatory text, if necessary.  Wrap it to
@@ -115,7 +115,7 @@ git commit message
       - Typically a hyphen or asterisk is used for the bullet,
         preceded by a single space, with blank lines in
         between, but conventions vary here
-
+```
 
 Github
 ~~~~~~~
