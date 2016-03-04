@@ -16,7 +16,7 @@
 #. 开发
 
    #. 不要在 master 上开发和提交代码，在个人分支上进行开发，分支名以姓名拼音开头
-      （如：duyue/12-vagrant，12 为 issue 号）。
+      （如：xiaoming/12-vagrant，12 为 issue 号）。
    #. 开发完成后发起 PR 进行 review。Review 过程中可能继续进行修改，此时继续 commit，
       不要 squash。
 
