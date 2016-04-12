@@ -1,5 +1,4 @@
-关于 git 的使用请参考 `Git <https://github.com/Jisuanke/tech-exp/wiki/Git>`_。
-
+关于 git 的使用请参考 [[Git]]。
 
 大致是 ``建立 issue`` -> ``开发`` -> ``Pull Request & Code Review`` -> ``merge 上线``
 
